@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinical Trial Risk Monitor — P1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #1B3A5C;
+    --navy-deep: #12283F;
+    --pale-blue: #E8EEF3;
+    --ink: #1A1F26;
+    --muted: #5B6470;
+    --line: #DADFE3;
+    --white: #FFFFFF;
+    --high: #A6392F;
+    --high-bg: #FBEBE9;
+    --medium: #96631E;
+    --medium-bg: #FBF1E1;
+    --low: #3D7A54;
+    --low-bg: #E9F3EC;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+  }
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  h1,h2,h3{
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    margin: 0;
+  }
+  p{ margin: 0; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+    backdrop-filter: blur(6px);
+  }
+  nav .wrap{
+    max-width: 980px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 14px 28px;
+  }
+  nav .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  nav .links{
+    display:flex;
+    gap: 24px;
+  }
+  nav .links a{
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration:none;
+  }
+  nav .links a:hover{ color: var(--navy); }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background: var(--navy-deep);
+    color: var(--white);
+    padding: 80px 0 64px;
+  }
+  header.hero .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: #8FB4D6;
+    margin-bottom: 18px;
+  }
+  header.hero h1{
+    font-size: 2.6rem;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  header.hero .sub{
+    font-size: 1.15rem;
+    color: #CADCFC;
+    font-style: italic;
+    max-width: 620px;
+    margin-bottom: 34px;
+  }
+  header.hero .rule{
+    width: 64px;
+    height: 2px;
+    background: #3E6690;
+    margin-bottom: 34px;
+  }
+  header.hero .hero-stats{
+    display:flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  header.hero .hero-stats .stat b{
+    display:block;
+    font-family:'Source Serif 4', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  header.hero .hero-stats .stat span{
+    font-size: 0.82rem;
+    color: #8FB4D6;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 64px 0; }
+  section.alt{ background: #FBFBFA; }
+  .section-head{ margin-bottom: 32px; max-width: 640px; }
+  .section-head h2{ font-size: 1.7rem; margin-bottom: 10px; }
+  .section-head p{ color: var(--muted); font-size: 0.98rem; }
+
+  /* ---------- PROBLEM STATS ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat-card{
+    background: var(--pale-blue);
+    padding: 28px 18px;
+    text-align:center;
+  }
+  .stat-card b{
+    display:block;
+    font-family:'Source Serif 4', serif;
+    font-size: 1.9rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .stat-card span{
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .problem-note{
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--navy);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- SOLUTION PILLARS ---------- */
+  .pillar-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pillar{
+    border: 1.5px solid var(--pale-blue);
+    padding: 26px 22px;
+  }
+  .pillar .num{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Source Serif 4', serif;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .pillar h3{
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .pillar p{ font-size: 0.92rem; color: var(--ink); }
+
+  /* ---------- PIPELINE ---------- */
+  .pipeline{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pipeline .step{
+    flex: 1 1 150px;
+    background: var(--pale-blue);
+    padding: 20px 14px;
+    text-align:center;
+    font-size: 0.85rem;
+  }
+  .pipeline .step.final{
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .pipeline .arrow{
+    color: var(--navy);
+    font-size: 1.2rem;
+  }
+  .pipeline-note{
+    margin-top: 24px;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- DASHBOARD ---------- */
+  .stat-line{
+    display:flex;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+    margin-bottom: 32px;
+  }
+  .stat-line .stat{
+    padding: 0 22px 0 0;
+    margin-right: 22px;
+    border-right: 1px solid var(--line);
+  }
+  .stat-line .stat:last-child{ border-right:none; margin-right:0; }
+  .stat-line .stat b{
+    display:block;
+    font-size: 1.5rem;
+    font-family:'Source Serif 4', serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .stat-line .stat span{ color: var(--muted); }
+
+  table.risk-table{
+    width:100%;
+    border-collapse: collapse;
+  }
+  .risk-table thead th{
+    text-align:left;
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .risk-table tbody tr.site-row{
+    cursor: pointer;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s ease;
+  }
+  .risk-table tbody tr.site-row:hover{ background: var(--pale-blue); }
+  .risk-table td{
+    padding: 14px 12px;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+  .site-name{
+    font-weight: 600;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.92rem;
+  }
+  .risk-pill{
+    display:inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .risk-pill.High{ background: var(--high-bg); color: var(--high); }
+  .risk-pill.Medium{ background: var(--medium-bg); color: var(--medium); }
+  .risk-pill.Low{ background: var(--low-bg); color: var(--low); }
+  .counts{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .score{ font-family:'IBM Plex Mono', monospace; font-weight: 600; }
+  .chevron{ color: var(--muted); display:inline-block; transition: transform 0.15s ease; }
+  tr.open .chevron{ transform: rotate(90deg); }
+
+  .detail-row td{ padding:0; border-bottom: 1px solid var(--line); }
+  .detail{ display:none; padding: 4px 12px 24px; background: #FBFBFA; }
+  .detail.show{ display:block; }
+  .detail h4{
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 16px 0 8px;
+  }
+  .dev-list{ list-style:none; margin:0 0 12px; padding:0; }
+  .dev-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding: 6px 0; font-size: 0.88rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .dev-list li:last-child{ border-bottom:none; }
+  .dev-sev{
+    flex: 0 0 auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .dev-sev.Major{ background: var(--high-bg); color: var(--high); }
+  .dev-sev.Administrative{ background: var(--medium-bg); color: var(--medium); }
+  .dev-sev.Minor{ background: var(--low-bg); color: var(--low); }
+  .dev-patient{ color: var(--muted); font-family:'IBM Plex Mono', monospace; font-size: 0.8rem; }
+
+  .capa-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--navy);
+    background: var(--pale-blue);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .actions-list{ margin:0; padding-left: 18px; }
+  .actions-list li{ font-size: 0.9rem; margin-bottom: 6px; }
+
+  /* ---------- CLOSE ---------- */
+  .close{
+    background: var(--navy-deep);
+    color: var(--white);
+    padding: 72px 0;
+  }
+  .close h2{
+    color: var(--white);
+    font-size: 2rem;
+    margin-bottom: 16px;
+    max-width: 620px;
+  }
+  .close p{
+    color: #CADCFC;
+    max-width: 600px;
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+  .close .rule{
+    width: 64px; height: 2px;
+    background: #3E6690;
+    margin-bottom: 24px;
+  }
+  .close .credit{
+    font-size: 0.85rem;
+    color: #8FB4D6;
+  }
+
+  @media (max-width: 720px){
+    .stat-grid{ grid-template-columns: repeat(2, 1fr); }
+    .pillar-grid{ grid-template-columns: 1fr; }
+    header.hero h1{ font-size: 2rem; }
+    .risk-table thead th:nth-child(4),
+    .risk-table td:nth-child(4){ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">P1 · CLINICAL TRIAL RISK MONITOR</div>
+    <div class="links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#how">How it works</a>
+      <a href="#dashboard">Live dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">P1 &middot; PHARMA &amp; BIOTECH &middot; IBM HACKATHON 2026</div>
+    <h1>Clinical Trial Risk Monitor</h1>
+    <p class="sub">Protocol Deviation Detector &amp; Site Risk Scoring</p>
+    <div class="rule"></div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Protocol deviations go unseen until it's too late</h2>
+      <p>A single major trial spans thousands of visits across hundreds of sites. Deviations — missed visits, wrong dosing, banned co-medications — surface only at the FDA audit, when it's already too late to fix them.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><b>5,000+</b><span>patient visits per trial</span></div>
+      <div class="stat-card"><b>200+</b><span>sites to monitor manually</span></div>
+      <div class="stat-card"><b>6&ndash;12 mo</b><span>delay from a rejected submission</span></div>
+      <div class="stat-card"><b>$50&ndash;100M</b><span>cost of a single rejection</span></div>
+    </div>
+    <p class="problem-note">Risk managers need real-time visibility into which sites are highest risk — before problems escalate.</p>
+  </div>
+</section>
+
+<section class="alt" id="solution">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we built</h2>
+      <p>A rule-based monitor that compares every patient visit against the trial protocol, classifies deviations by ICH E6 GCP severity, and scores every site's risk in real time.</p>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="num">1</div>
+        <h3>Detect</h3>
+        <p>Compares patient records against protocol specs to catch missed visits, wrong dosing, and banned co-medications.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">2</div>
+        <h3>Classify</h3>
+        <p>Labels every deviation Major, Minor, or Administrative — following the real ICH E6 GCP standard.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">3</div>
+        <h3>Score &amp; report</h3>
+        <p>Ranks every site by weighted risk score and generates a CAPA-ready report with recommended actions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How it works</h2>
+    </div>
+    <div class="pipeline">
+      <div class="step">Patient visits<br>+ protocol spec</div>
+      <div class="arrow">&rarr;</div>
+      <div class="step">Rules engine<br>compares each visit</div>
+      <div class="arrow">&rarr;</div>
+      <div class="step">Severity<br>classification</div>
+      <div class="arrow">&rarr;</div>
+      <div class="step">Site risk<br>scoring</div>
+      <div class="arrow">&rarr;</div>
+      <div class="step final">CAPA report<br>+ dashboard</div>
+    </div>
+    <p class="pipeline-note">Everything runs as a lightweight rules engine — no ML training required, so it's explainable and demo-ready in hours, not weeks.</p>
+  </div>
+</section>
+
+<section class="alt" id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Live results from our sample trial</h2>
+      <p>Ranked by weighted risk score. Click a row for deviation detail and recommended actions.</p>
+    </div>
+    <div class="stat-line" id="statLine"></div>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Site</th>
+          <th>Risk level</th>
+          <th>Deviations (major / admin)</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="close">
+  <div class="wrap">
+    <h2>Catch it before the audit, not after</h2>
+    <p>A single rejected FDA submission delays approval 6&ndash;12 months and costs $50&ndash;100M. Real-time deviation detection turns that risk into a manageable, prioritized worklist.</p>
+    <div class="rule"></div>
+    <p class="credit">Team [Your Team Name] &middot; IBM Hackathon 2026 &middot; P1 Pharma &amp; Biotech</p>
+  </div>
+</div>
+
+<script>
+const REPORT_DATA = {"generated_summary": {"total_sites": 5, "total_deviations": 44, "high_risk_sites": 4}, "sites": [{"site_id": "Site_A", "risk_level": "High", "risk_score": 35, "deviation_counts": {"Major": 10, "Minor": 0, "Administrative": 5}, "deviations": [{"patient_id": "P001", "site_id": "Site_A", "visit_number": 1, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 1 occurred 12 days late (expected day 0, actual day 12)"}, {"patient_id": "P001", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 3 occurred 1 day(s) late (expected day 28, actual day 29)"}, {"patient_id": "P005", "site_id": "Site_A", "visit_number": 4, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 4 occurred 15 days late (expected day 56, actual day 71)"}, {"patient_id": "P010", "site_id": "Site_A", "visit_number": 2, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 2: gave 75mg, protocol specifies 50mg"}, {"patient_id": "P010", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 3: gave 150mg, protocol specifies 100mg"}, {"patient_id": "P016", "site_id": "Site_A", "visit_number": 1, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 1: gave 75mg, protocol specifies 50mg"}, {"patient_id": "P016", "site_id": "Site_A", "visit_number": 4, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 4 occurred 14 days late (expected day 56, actual day 70)"}, {"patient_id": "P018", "site_id": "Site_A", "visit_number": 2, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 2 occurred 5 day(s) late (expected day 14, actual day 19)"}, {"patient_id": "P024", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 3 occurred 19 days late (expected day 28, actual day 47)"}, {"patient_id": "P025", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 3 occurred 6 day(s) late (expected day 28, actual day 34)"}, {"patient_id": "P032", "site_id": "Site_A", "visit_number": 1, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 1 occurred 4 day(s) late (expected day 0, actual day 4)"}, {"patient_id": "P033", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 3 occurred 4 day(s) late (expected day 28, actual day 32)"}, {"patient_id": "P034", "site_id": "Site_A", "visit_number": 2, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 2: patient on Ibuprofen, which is banned under this protocol"}, {"patient_id": "P034", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 3: gave 50mg, protocol specifies 100mg"}, {"patient_id": "P036", "site_id": "Site_A", "visit_number": 3, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 3 occurred 9 days late (expected day 28, actual day 37)"}], "recommended_actions": ["Retrain site coordinators on visit scheduling and patient follow-up procedures.", "Conduct immediate dosing accuracy audit and re-certify dispensing staff.", "Escalate to medical monitor; review concomitant medication screening process.", "Send scheduling reminders; monitor for escalation to major deviations."]}, {"site_id": "Site_E", "risk_level": "High", "risk_score": 27, "deviation_counts": {"Major": 8, "Minor": 0, "Administrative": 3}, "deviations": [{"patient_id": "P002", "site_id": "Site_E", "visit_number": 1, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 1 occurred 4 day(s) late (expected day 0, actual day 4)"}, {"patient_id": "P002", "site_id": "Site_E", "visit_number": 2, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 2 occurred 9 days late (expected day 14, actual day 23)"}, {"patient_id": "P002", "site_id": "Site_E", "visit_number": 3, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 3: patient on Warfarin, which is banned under this protocol"}, {"patient_id": "P006", "site_id": "Site_E", "visit_number": 1, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 1 occurred 4 day(s) late (expected day 0, actual day 4)"}, {"patient_id": "P006", "site_id": "Site_E", "visit_number": 2, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 2 occurred 12 days late (expected day 14, actual day 26)"}, {"patient_id": "P011", "site_id": "Site_E", "visit_number": 1, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 1: patient on Ibuprofen, which is banned under this protocol"}, {"patient_id": "P011", "site_id": "Site_E", "visit_number": 4, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 4: patient on Warfarin, which is banned under this protocol"}, {"patient_id": "P015", "site_id": "Site_E", "visit_number": 2, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 2: patient on Warfarin, which is banned under this protocol"}, {"patient_id": "P015", "site_id": "Site_E", "visit_number": 4, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 4 occurred 1 day(s) late (expected day 56, actual day 57)"}, {"patient_id": "P026", "site_id": "Site_E", "visit_number": 1, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 1: gave 150mg, protocol specifies 50mg"}, {"patient_id": "P028", "site_id": "Site_E", "visit_number": 3, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 3 occurred 8 days late (expected day 28, actual day 36)"}], "recommended_actions": ["Retrain site coordinators on visit scheduling and patient follow-up procedures.", "Conduct immediate dosing accuracy audit and re-certify dispensing staff.", "Escalate to medical monitor; review concomitant medication screening process.", "Send scheduling reminders; monitor for escalation to major deviations."]}, {"site_id": "Site_C", "risk_level": "High", "risk_score": 23, "deviation_counts": {"Major": 7, "Minor": 0, "Administrative": 2}, "deviations": [{"patient_id": "P007", "site_id": "Site_C", "visit_number": 3, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 3 occurred 11 days late (expected day 28, actual day 39)"}, {"patient_id": "P009", "site_id": "Site_C", "visit_number": 1, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 1: gave 100mg, protocol specifies 50mg"}, {"patient_id": "P009", "site_id": "Site_C", "visit_number": 2, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 2: patient on Ibuprofen, which is banned under this protocol"}, {"patient_id": "P012", "site_id": "Site_C", "visit_number": 2, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 2 occurred 17 days late (expected day 14, actual day 31)"}, {"patient_id": "P019", "site_id": "Site_C", "visit_number": 1, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 1 occurred 4 day(s) late (expected day 0, actual day 4)"}, {"patient_id": "P019", "site_id": "Site_C", "visit_number": 2, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 2: gave 25mg, protocol specifies 50mg"}, {"patient_id": "P020", "site_id": "Site_C", "visit_number": 4, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 4 occurred 6 day(s) late (expected day 56, actual day 62)"}, {"patient_id": "P021", "site_id": "Site_C", "visit_number": 3, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 3: patient on Ibuprofen, which is banned under this protocol"}, {"patient_id": "P030", "site_id": "Site_C", "visit_number": 1, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 1 occurred 11 days late (expected day 0, actual day 11)"}], "recommended_actions": ["Retrain site coordinators on visit scheduling and patient follow-up procedures.", "Conduct immediate dosing accuracy audit and re-certify dispensing staff.", "Escalate to medical monitor; review concomitant medication screening process.", "Send scheduling reminders; monitor for escalation to major deviations."]}, {"site_id": "Site_B", "risk_level": "High", "risk_score": 16, "deviation_counts": {"Major": 5, "Minor": 0, "Administrative": 1}, "deviations": [{"patient_id": "P004", "site_id": "Site_B", "visit_number": 3, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 3: gave 75mg, protocol specifies 100mg"}, {"patient_id": "P004", "site_id": "Site_B", "visit_number": 4, "deviation_type": "Visit Date Slippage", "severity": "Administrative", "description": "Visit 4 occurred 4 day(s) late (expected day 56, actual day 60)"}, {"patient_id": "P029", "site_id": "Site_B", "visit_number": 2, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 2 occurred 19 days late (expected day 14, actual day 33)"}, {"patient_id": "P029", "site_id": "Site_B", "visit_number": 4, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 4: patient on Warfarin, which is banned under this protocol"}, {"patient_id": "P035", "site_id": "Site_B", "visit_number": 2, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 2 occurred 20 days late (expected day 14, actual day 34)"}, {"patient_id": "P037", "site_id": "Site_B", "visit_number": 1, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 1: gave 150mg, protocol specifies 50mg"}], "recommended_actions": ["Retrain site coordinators on visit scheduling and patient follow-up procedures.", "Conduct immediate dosing accuracy audit and re-certify dispensing staff.", "Escalate to medical monitor; review concomitant medication screening process.", "Send scheduling reminders; monitor for escalation to major deviations."]}, {"site_id": "Site_D", "risk_level": "Medium", "risk_score": 9, "deviation_counts": {"Major": 3, "Minor": 0, "Administrative": 0}, "deviations": [{"patient_id": "P023", "site_id": "Site_D", "visit_number": 1, "deviation_type": "Missed Visit", "severity": "Major", "description": "Visit 1 occurred 13 days late (expected day 0, actual day 13)"}, {"patient_id": "P040", "site_id": "Site_D", "visit_number": 1, "deviation_type": "Wrong Dosing", "severity": "Major", "description": "Visit 1: gave 100mg, protocol specifies 50mg"}, {"patient_id": "P040", "site_id": "Site_D", "visit_number": 2, "deviation_type": "Banned Co-medication", "severity": "Major", "description": "Visit 2: patient on Warfarin, which is banned under this protocol"}], "recommended_actions": ["Retrain site coordinators on visit scheduling and patient follow-up procedures.", "Conduct immediate dosing accuracy audit and re-certify dispensing staff.", "Escalate to medical monitor; review concomitant medication screening process."]}]};
+
+function render(data){
+  const s = data.generated_summary;
+  document.getElementById('heroStats').innerHTML = `
+    <div class="stat"><b>${s.total_sites}</b><span>Sites monitored</span></div>
+    <div class="stat"><b>${s.total_deviations}</b><span>Deviations detected</span></div>
+    <div class="stat"><b>${s.high_risk_sites}</b><span>High-risk sites</span></div>
+  `;
+  document.getElementById('statLine').innerHTML = `
+    <div class="stat"><b>${s.total_sites}</b><span>Sites monitored</span></div>
+    <div class="stat"><b>${s.total_deviations}</b><span>Deviations detected</span></div>
+    <div class="stat"><b>${s.high_risk_sites}</b><span>High-risk sites</span></div>
+  `;
+
+  const tbody = document.getElementById('tableBody');
+  data.sites.forEach((site, i) => {
+    const rowId = `row-${i}`;
+    const tr = document.createElement('tr');
+    tr.className = 'site-row';
+    tr.innerHTML = `
+      <td><span class="chevron">&#9656;</span></td>
+      <td class="site-name">${site.site_id}</td>
+      <td><span class="risk-pill ${site.risk_level}">${site.risk_level}</span></td>
+      <td class="counts">${site.deviation_counts.Major} major &middot; ${site.deviation_counts.Administrative} admin</td>
+      <td class="score">${site.risk_score}</td>
+    `;
+    tr.addEventListener('click', () => toggleRow(rowId, tr));
+    tbody.appendChild(tr);
+
+    const detailTr = document.createElement('tr');
+    detailTr.className = 'detail-row';
+    detailTr.innerHTML = `<td colspan="5"><div class="detail" id="${rowId}"></div></td>`;
+    tbody.appendChild(detailTr);
+    detailTr.querySelector('.detail').innerHTML = buildDetail(site);
+  });
+}
+
+function buildDetail(site){
+  let devHtml = '<h4>Deviations</h4><ul class="dev-list">';
+  if(site.deviations.length === 0){
+    devHtml += '<li>No deviations recorded at this site.</li>';
+  } else {
+    site.deviations.forEach(d => {
+      devHtml += `<li>
+        <span class="dev-sev ${d.severity}">${d.severity}</span>
+        <span>${d.description} <span class="dev-patient">(${d.patient_id})</span></span>
+      </li>`;
+    });
+  }
+  devHtml += '</ul>';
+
+  let actionsHtml = '<div class="capa-tag">CAPA recommended actions</div><ul class="actions-list">';
+  site.recommended_actions.forEach(a => { actionsHtml += `<li>${a}</li>`; });
+  actionsHtml += '</ul>';
+
+  return devHtml + actionsHtml;
+}
+
+function toggleRow(rowId, tr){
+  const detail = document.getElementById(rowId);
+  const isShown = detail.classList.contains('show');
+  detail.classList.toggle('show', !isShown);
+  tr.classList.toggle('open', !isShown);
+}
+
+render(REPORT_DATA);
+</script>
+</body>
+</html>
